@@ -1,0 +1,30 @@
+[package]
+name = "skywitness"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Chronolocation solver: give it what you can see in a photo or video, and it finds when the sky and the weather record agree"
+repository = "https://github.com/GPTmadeit/skywitness"
+readme = "README.md"
+
+[[bin]]
+name = "skywitness"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+chrono-tz = "0.10"
+clap = { version = "4", features = ["derive"] }
+self-replace = "1"
+semver = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+ureq = { version = "3", features = ["json"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
